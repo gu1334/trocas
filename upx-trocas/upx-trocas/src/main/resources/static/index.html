@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>UPX - Trocas Solidárias</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Estilos de design soft */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #f8faff, #eff3ff);
+      min-height: 100vh;
+    }
+    .shadow-soft {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03), 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+    .shadow-soft:hover {
+      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -4px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+<div class="max-w-4xl mx-auto mt-12 mb-12 p-6 md:p-10 bg-white rounded-3xl shadow-soft transition duration-500">
+
+  <header class="text-center mb-10">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-800">🌎 Trocas Solidárias</h1>
+    <p class="text-gray-500 mt-2 font-light">Comunidade de ajuda mútua. Encontre ou ofereça o que precisa!</p>
+  </header>
+
+  <div id="login-area" class="mb-12 p-8 bg-blue-50 rounded-2xl border border-blue-100 shadow-soft">
+    <h2 class="text-2xl font-bold text-blue-700 mb-5 text-center">🔐 Acesso à Plataforma</h2>
+
+    <input id="nome" placeholder="Seu Nome" class="border border-gray-200 p-3 rounded-xl w-full mb-3 bg-white focus:border-blue-400 focus:ring-1 focus:ring-blue-200 transition duration-150"/>
+    <input id="whatsapp" placeholder="Seu WhatsApp (apenas números)" class="border border-gray-200 p-3 rounded-xl w-full mb-3 bg-white focus:border-blue-400 focus:ring-1 focus:ring-blue-200 transition duration-150"/>
+    <input id="senha" type="password" placeholder="Sua Senha" class="border border-gray-200 p-3 rounded-xl w-full mb-6 bg-white focus:border-blue-400 focus:ring-1 focus:ring-blue-200 transition duration-150"/>
+
+    <div class="space-y-4">
+      <button onclick="login()" class="bg-blue-600 text-white font-semibold tracking-wide px-4 py-3 rounded-xl w-full hover:bg-blue-700 transition duration-300 shadow-md">
+        ➡️ ENTRAR (Login)
+      </button>
+      <button onclick="cadastrar()" class="bg-indigo-500 text-white font-semibold tracking-wide px-4 py-3 rounded-xl w-full hover:bg-indigo-600 transition duration-300 shadow-md">
+        ✨ CRIAR CONTA (Cadastro)
+      </button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+
+    <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-200">
+      <h2 class="text-2xl font-bold text-blue-700">🔍 Oportunidades de Troca</h2>
+      <div class="flex items-center space-x-3">
+        <button onclick="mudarAba('disponiveis')"
+                class="bg-gray-200 text-gray-700 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-300 transition duration-300">
+          🔁 Recarregar Lista
+        </button>
+        <button onclick="logout()" class="text-base text-red-500 hover:text-red-700 font-medium transition">Sair</button>
+      </div>
+    </div>
+
+    <div class="mb-6 flex border-b border-gray-200">
+      <button id="tab-disponiveis" onclick="mudarAba('disponiveis')"
+              class="tab-button px-4 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600 transition duration-300">
+        Disponíveis
+      </button>
+      <button id="tab-trocados" onclick="mudarAba('trocados')"
+              class="tab-button px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-blue-600 hover:border-blue-300 transition duration-300">
+        Meus Trocados 🔁
+      </button>
+      <button id="tab-sugestoes" onclick="mudarAba('sugestoes')"
+              class="tab-button px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-blue-600 hover:border-blue-300 transition duration-300">
+        Sugestões ⭐
+      </button>
+    </div>
+
+    <div id="content-disponiveis" class="tab-content space-y-5 mb-10">
+      <div id="trocas"></div>
+    </div>
+
+    <div id="content-trocados" class="tab-content hidden space-y-5 mb-10">
+      <h3 class="text-xl font-semibold text-gray-700 mb-4">Meus Itens Trocados ou Matchados</h3>
+      <div id="minhas-trocas-concluidas"></div>
+    </div>
+
+    <div id="content-sugestoes" class="tab-content hidden space-y-5 mb-10">
+      <h3 class="text-xl font-semibold text-gray-700 mb-4">Recomendações para Você</h3>
+      <p class="text-sm text-gray-500 mb-4">Baseado nos seus interesses ('Livros', 'Serviços', etc.).</p>
+      <div id="sugestoes-interesse"></div>
+    </div>
+
+    <div class="p-8 bg-green-50 rounded-2xl border border-green-200 shadow-soft">
+      <h3 class="text-xl font-bold text-green-700 mb-5">📝 Publicar Novo Item</h3>
+
+      <input id="tipo" placeholder="Tipo (Oferta, Necessidade ou Doação)" class="border border-gray-200 p-3 rounded-xl w-full mb-3 bg-white focus:border-green-400 focus:ring-1 focus:ring-green-200 transition duration-150"/>
+      <input id="categoria" placeholder="Categoria (Ex: Educação, Serviços, Livros)" class="border border-gray-200 p-3 rounded-xl w-full mb-3 bg-white focus:border-green-400 focus:ring-1 focus:ring-green-200 transition duration-150"/>
+      <textarea id="descricao" placeholder="Descrição detalhada do item ou serviço" rows="3" class="border border-gray-200 p-3 rounded-xl w-full mb-5 bg-white focus:border-green-400 focus:ring-1 focus:ring-green-200 transition duration-150"></textarea>
+
+      <button onclick="criarTroca()" id="btn-criar-troca" class="bg-green-600 text-white font-semibold tracking-wide px-4 py-3 rounded-xl w-full hover:bg-green-700 transition duration-300 shadow-md">
+        ✅ CADASTRAR TROCA
+      </button>
+    </div>
+  </div>
+</div>
+<div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3">
+</div>
+<script src="app.js"></script>
+
+</body>
+</html>
